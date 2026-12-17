@@ -3,7 +3,7 @@
   <CheatEntries>
     <CheatEntry>
       <ID>1</ID>
-      <Description>"Подключиться к игре  •  The Last Caretaker Build 27024100 / 0.11.0.655540  ·  r4"</Description>
+      <Description>"Подключиться к игре  •  The Last Caretaker Build 27024100 / 0.11.0.655540  ·  r5"</Description>
       <Options moHideChildren="1" />
       <VariableType>Auto Assembler Script</VariableType>
       <AssemblerScript>[ENABLE]
@@ -3333,7 +3333,7 @@ function TLC.attach()
  local b=getAddressSafe(exe); assert(b and b&gt;65536,'Не удалось найти модуль игры.')
  local p=readInteger(b+60)
  assert(readSmallInteger(b)==0x5a4d and p and p&gt;=64 and p&lt;=0x1000 and readInteger(b+p)==0x4550 and (readSmallInteger(b+p+4) or 0)&amp;0xffff==0x8664,'Неизвестный исполняемый файл.')
- assert(readInteger(b+p+8)==0x6ea3f16c and readInteger(b+p+0x50)==0xCDAB000,'Для этого файла игры профиль 0.11.0.655540 не подтверждён.')
+ assert(readInteger(b+p+8)==0x6ea3f16c and readInteger(b+p+0x50)==0xCDAB000,'Для Build 27024100 профиль 0.11.0.655540 не подтверждён.')
  TLC.initUE(b);TLC.pid=pid;TLC.base=b;TLC.identity=readQword(TLC.U.go)
  if not TLC.timer then TLC.timer=createTimer(nil,false);TLC.timer.Interval=200;TLC.timer.OnTimer=function() TLC.pulse() end end
  TLC.timer.Enabled=true;message('Подключено к Build 27024100 (0.11.0.655540). Функции пока выключены.')
